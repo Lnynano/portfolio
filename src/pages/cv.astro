@@ -52,22 +52,26 @@ const en = (t: typeof profile.title) => (typeof t === 'string' ? t : t.en);
 
       <section class="cv-row" aria-labelledby="cv-projects">
         <h2 id="cv-projects" class="cv-label"><T t={ui.projects} /></h2>
-        <div class="space-y-4">
+        <div class="space-y-3.5 print:space-y-2.5">
           {
-            profile.projects.map((p) => (
-              <article>
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 class="font-semibold">{p.name}</h3>
-                  <p class="font-mono text-[0.72rem] text-muted">
-                    {p.live && <a href={p.live} class="link">{bare(p.live)}</a>}
-                    {p.live && p.code && <span aria-hidden="true"> · </span>}
-                    {p.code && <a href={p.code} class="link">{bare(p.code)}</a>}
-                  </p>
-                </div>
-                <p class="text-[0.92rem]"><T t={p.description} /></p>
-                <p class="mt-0.5 font-mono text-[0.72rem] text-muted">{p.stack.join(' · ')}</p>
-              </article>
-            ))
+            profile.projects.map((p) => {
+              const primaryUrl = p.live ?? p.download;
+              const primaryLabel = primaryUrl ? bare(primaryUrl).replace(/\/releases\/latest$/, '') : undefined;
+              return (
+                <article>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 class="font-semibold">{p.name}</h3>
+                    <p class="font-mono text-[0.72rem] text-muted">
+                      {primaryUrl && <a href={primaryUrl} class="link">{primaryLabel}</a>}
+                      {primaryUrl && p.code && <span aria-hidden="true"> · </span>}
+                      {p.code && <a href={p.code} class="link">{bare(p.code)}</a>}
+                    </p>
+                  </div>
+                  <p class="text-[0.92rem]"><T t={p.description} /></p>
+                  <p class="mt-0.5 font-mono text-[0.72rem] text-muted">{p.stack.join(' · ')}</p>
+                </article>
+              );
+            })
           }
         </div>
       </section>
@@ -88,7 +92,7 @@ const en = (t: typeof profile.title) => (typeof t === 'string' ? t : t.en);
 
       <section class="cv-row" aria-labelledby="cv-experience">
         <h2 id="cv-experience" class="cv-label"><T t={ui.experience} /></h2>
-        <ol class="space-y-3.5">
+        <ol class="space-y-3 print:space-y-2">
           {
             profile.experience.map((e) => (
               <li>
@@ -156,7 +160,7 @@ const en = (t: typeof profile.title) => (typeof t === 'string' ? t : t.en);
 
   @media print {
     :global(body) {
-      line-height: 1.5;
+      line-height: 1.42;
     }
     .sheet {
       width: 210mm;
@@ -164,8 +168,8 @@ const en = (t: typeof profile.title) => (typeof t === 'string' ? t : t.en);
       height: 297mm;
       overflow: hidden;
       margin: 0;
-      padding: 13mm 15mm;
-      font-size: 10pt;
+      padding: 11mm 14mm;
+      font-size: 9.5pt;
       box-shadow: none;
       border-radius: 0;
       border-top: 0;
@@ -175,7 +179,7 @@ const en = (t: typeof profile.title) => (typeof t === 'string' ? t : t.en);
       display: grid;
       grid-template-columns: 26mm 1fr;
       gap: 5mm;
-      padding-block: 3.2mm;
+      padding-block: 2.5mm;
       break-inside: avoid;
     }
     .cv-label {

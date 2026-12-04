@@ -7,6 +7,7 @@ import T from './T.astro';
 import LiveBadge from './LiveBadge.astro';
 import ScoreboardPreview from './ScoreboardPreview.astro';
 import BillPreview from './BillPreview.astro';
+import MaintenancePreview from './MaintenancePreview.astro';
 
 interface Props {
   project: Project;
@@ -27,8 +28,14 @@ const initials = project.name
   <div class="flex flex-col justify-center gap-4 p-7 sm:p-9">
     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs font-medium uppercase">
       {project.tag && <span class="text-accent-ink"><T t={project.tag} /></span>}
-      {project.isLive && <span class="text-line-strong" aria-hidden="true">/</span>}
+      {(project.isLive || project.isReleased) && <span class="text-line-strong" aria-hidden="true">/</span>}
       {project.isLive && <LiveBadge />}
+      {!project.isLive && project.isReleased && (
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-live">
+          <span class="pulse size-[7px] rounded-full bg-live" aria-hidden="true"></span>
+          <T t={ui.releasedBadge} />
+        </span>
+      )}
     </div>
     <h3 class="text-[1.9rem] leading-tight font-bold tracking-tight">{project.name}</h3>
     <p class="text-body"><T t={project.description} /></p>
@@ -42,6 +49,15 @@ const initials = project.name
         project.live && (
           <a href={project.live} class="link inline-flex items-center gap-1" target="_blank" rel="noopener">
             <T t={ui.openLive} />
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only">: {project.name} (opens in new tab)</span>
+          </a>
+        )
+      }
+      {
+        project.download && (
+          <a href={project.download} class="link inline-flex items-center gap-1" target="_blank" rel="noopener">
+            <T t={ui.download} />
             <span aria-hidden="true">↗</span>
             <span class="sr-only">: {project.name} (opens in new tab)</span>
           </a>
@@ -75,6 +91,8 @@ const initials = project.name
         <ScoreboardPreview />
       ) : project.preview === 'bills' ? (
         <BillPreview />
+      ) : project.preview === 'maintenance' ? (
+        <MaintenancePreview />
       ) : (
         <span class="font-mono text-3xl font-semibold text-muted" aria-label={`${project.name}: screenshot coming soon`}>
           {initials}

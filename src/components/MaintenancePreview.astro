@@ -1,0 +1,29 @@
+---
+// Drawn preview of the PC Maintenance desktop app. Sample task run only.
+const tasks = [
+  { id: 'restore-point', status: 'ok', detail: 'created' },
+  { id: 'clean-temp', status: 'ok', detail: '604 MB' },
+  { id: 'dism + sfc', status: 'ok', detail: 'healthy' },
+  { id: 'optimize-drives', status: 'ok', detail: 'ReTrim' },
+];
+---
+
+<div aria-hidden="true" class="w-full max-w-[440px] overflow-hidden rounded-xl border border-line bg-surface font-mono text-[13px]">
+  <div class="flex items-center justify-between border-b border-line px-4 py-3 text-[11px] text-muted">
+    <span>PC MAINTENANCE · 21 TASKS</span>
+    <span class="rounded-full border border-line-strong px-2 py-0.5 text-[10px] text-accent-ink">WhatIf ON</span>
+  </div>
+  {
+    tasks.map((t, i) => (
+      <div class:list={['grid grid-cols-[1fr_auto_auto] items-center gap-3 border-b border-line/60 px-4 py-[11px]', i === 1 && 'bg-purple-soft']}>
+        <span>{t.id}</span>
+        <span class="text-xs text-muted">{t.detail}</span>
+        <span class="text-xs text-accent-ink">{t.status}</span>
+      </div>
+    ))
+  }
+  <div class="flex justify-between px-4 py-2.5 text-[11px] text-faint">
+    <span>PowerShell + Tauri</span>
+    <span>Windows 10 / 11</span>
+  </div>
+</div>

@@ -10,7 +10,7 @@ import { ui } from '../i18n/ui';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const en = (t: typeof profile.pitch) => (typeof t === 'string' ? t : t.en);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const liveCount = profile.projects.filter((p) => p.isLive).length;
+const liveCount = profile.projects.filter((p) => p.isLive || p.isReleased).length;
 const startYear = (() => {
   const p = profile.education[0]?.period;
   const s = typeof p === 'string' ? p : p?.en ?? '';
@@ -76,7 +76,7 @@ const startYear = (() => {
           <div class="text-faint">$ {profile.handle.toLowerCase()} --status</div>
           <div>role      CPE student, year {profile.year}</div>
           <div>focus     web · data · AI tools</div>
-          <div>stack     Python · JavaScript · Supabase</div>
+          <div>stack     Python · TypeScript · JavaScript</div>
           <div>speaks    ไทย / English</div>
           <div class="pt-2.5 text-faint">$ ls ~/shipped</div>
           <div>{profile.projects.map((p) => <span class="mr-4 text-accent-ink">{slug(p.name)}/</span>)}</div>

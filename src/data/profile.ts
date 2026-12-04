@@ -17,6 +17,7 @@ export interface Project {
   description: Text;
   stack: string[];
   live?: string;
+  download?: string;
   code?: string;
   /** Path under /public, e.g. "/projects/normalday.webp". When the file is missing, the drawn preview shows instead. */
   image?: string;
@@ -24,8 +25,10 @@ export interface Project {
   tag?: Text;
   /** Shows a red ● LIVE badge. */
   isLive?: boolean;
+  /** Shows a ● RELEASED badge (for shipped desktop apps). */
+  isReleased?: boolean;
   /** Drawn preview used until a screenshot exists. */
-  preview?: 'scoreboard' | 'bills';
+  preview?: 'scoreboard' | 'bills' | 'maintenance';
 }
 
 export interface MiniProject {
@@ -81,8 +84,8 @@ export const profile = {
     {
       name: 'Normalday',
       description: {
-        en: 'Everyday calculators and quick references for life in Thailand: coin laundry, electricity bill, bill split. Installable PWA in Thai and English.',
-        th: 'เครื่องคิดเลขและข้อมูลอ้างอิงด่วนสำหรับชีวิตประจำวันในไทย เช่น ร้านซักผ้าหยอดเหรียญ ค่าไฟ หารบิล ติดตั้งเป็น PWA ได้ รองรับภาษาไทยและอังกฤษ',
+        en: 'Everyday calculators and quick references for life in Thailand: coin laundry, electricity bill, bill split and on-device personal details. Installable offline PWA in Thai and English.',
+        th: 'เครื่องคิดเลขและข้อมูลอ้างอิงสำหรับชีวิตประจำวันในไทย เช่น ซักผ้าหยอดเหรียญ ค่าไฟ หารบิล และข้อมูลส่วนตัวที่เก็บในเครื่อง ติดตั้งเป็น PWA ใช้ออฟไลน์ได้ รองรับไทยและอังกฤษ',
       },
       stack: ['React', 'TypeScript', 'Vite', 'PWA'],
       live: 'https://tools.lnynano.com',
@@ -95,8 +98,8 @@ export const profile = {
     {
       name: 'TU Shooting Scoreboard',
       description: {
-        en: 'Live ISSF scoreboard for the TU Shooting Club: realtime results, projector board, staff score entry, tie-break and team ranking, Excel import/export.',
-        th: 'สกอร์บอร์ดตามกติกา ISSF สำหรับชมรมยิงปืน มธ. แสดงผลแบบเรียลไทม์ จอสำหรับโปรเจกเตอร์ ระบบกรอกคะแนนสำหรับสตาฟ ตัดสินคะแนนเสมอและจัดอันดับทีม นำเข้า/ส่งออก Excel',
+        en: 'Live ISSF qualification and finals scoreboard for the TU Shooting Club: realtime results, projector board, touch keypad, shoot-offs & timer, printable A4 certificates and Excel import/export.',
+        th: 'สกอร์บอร์ด ISSF รอบคัดเลือกและรอบชิงสำหรับชมรมยิงปืน มธ. แสดงผลเรียลไทม์ จอโปรเจกเตอร์ แป้นกดสัมผัส ยิงตัดสินและจับเวลา เกียรติบัตร A4 และนำเข้า/ส่งออก Excel',
       },
       stack: ['JavaScript', 'Supabase (Realtime, RLS)', 'GitHub Pages'],
       live: 'https://shooting.lnynano.com',
@@ -105,6 +108,19 @@ export const profile = {
       tag: { en: 'TU Shooting Club', th: 'ชมรมยิงปืน มธ.' },
       isLive: true,
       preview: 'scoreboard',
+    },
+    {
+      name: 'PC Maintenance',
+      description: {
+        en: 'Windows 10/11 maintenance toolkit with 21 tasks — cleanup, Windows & winget updates, DISM/SFC repair, startup & disk tools, preview mode and automatic restore points. Console menu + Tauri desktop app.',
+        th: 'เครื่องมือดูแลรักษา Windows 10/11 ครบ 21 งาน ทั้งล้างไฟล์ขยะ อัปเดตระบบและแอป ซ่อมไฟล์ DISM/SFC จัดการแอปเริ่มต้น โหมดทดลอง และจุดคืนค่าอัตโนมัติ มีทั้งเมนูคอนโซลและแอปเดสก์ท็อป Tauri',
+      },
+      stack: ['PowerShell', 'Tauri', 'React', 'TypeScript', 'Rust'],
+      download: 'https://github.com/Lnynano/pc-maintenance-releases/releases/latest',
+      image: '/projects/pc-maintenance.webp',
+      tag: { en: 'Windows 10/11 · Desktop · TH/EN', th: 'Windows 10/11 · เดสก์ท็อป · ไทย/อังกฤษ' },
+      isReleased: true,
+      preview: 'maintenance',
     },
   ] satisfies Project[],
 
@@ -133,8 +149,8 @@ export const profile = {
   ] satisfies MiniProject[],
 
   skills: [
-    { label: { en: 'Languages', th: 'ภาษาโปรแกรม' }, items: ['Python', 'JavaScript', 'TypeScript (learning)', 'Java', 'C', 'SQL', 'Dart'] },
-    { label: { en: 'Web', th: 'เว็บ' }, items: ['React', 'Vite', 'Astro', 'Django', 'Tailwind', 'PWA'] },
+    { label: { en: 'Languages', th: 'ภาษาโปรแกรม' }, items: ['Python', 'TypeScript', 'JavaScript', 'Rust', 'PowerShell', 'Java', 'C', 'SQL', 'Dart'] },
+    { label: { en: 'Web / apps', th: 'เว็บ / แอป' }, items: ['React', 'Vite', 'Astro', 'Tauri', 'Django', 'Tailwind', 'PWA'] },
     { label: { en: 'Data / backend', th: 'ข้อมูล / แบ็กเอนด์' }, items: ['Supabase', 'MySQL', 'SQLite'] },
     { label: { en: 'Tools', th: 'เครื่องมือ' }, items: ['Git', 'GitHub Actions', 'Docker', 'Cloudflare', 'VS Code'] },
     { label: { en: 'Hardware', th: 'ฮาร์ดแวร์' }, items: ['Arduino IoT', 'Raspberry Pi'] },
